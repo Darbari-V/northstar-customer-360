@@ -134,6 +134,12 @@ Defines the matching decisions and expected Salesforce results for new, confirme
 
 [Read the customer matching decision](14-customer-matching.html)
 
+### [Artefact 015 — Verifying Customer Links in Salesforce](docs/15-customer-link-verification.md)
+
+Verified customer links for Maya Shah and Asha Rao and saved an enquiry with an uncertain customer identity.
+
+[Read the three Salesforce checks](15-customer-link-verification.html)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
