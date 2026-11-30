@@ -49,7 +49,7 @@ These objectives are provisional and have not been formally approved by real sta
 | 2. Requirements Engineering | Bounded candidate requirements catalogue, business rules, user stories, acceptance criteria, traceability, simulated change analysis and validation-question dispositions | **Completed for Session 4 case-study scope** |
 | 3. Customer Data & SQL | Logical data model, data dictionary, synthetic SQL investigations, data quality analysis, reconciliation and proposed validation controls | **Completed for Session 5 case-study scope** |
 | 4. CRM Data & Solution Design | Proposed CRM objects, fields, relationships, validation and MVP design | **Session 6 proposed design prepared; implementation decisions pending** |
-| 5. CRM Build & Integration | Scoped Salesforce Sales Enquiry MVP, validation rule and three list views. Two intake mock cases and two direct Salesforce API outcomes | **Sessions 7 and 9–13 documented. Live website connection pending** |
+| 5. CRM Build & Integration | Scoped Salesforce Sales Enquiry MVP, validation rule and three list views. Two intake mock cases and two direct Salesforce API outcomes | **Sessions 7 and 9–13 documented. Local form connection verified in Session 16. Public deployment pending** |
 | 6. Testing & Analytics | Salesforce development checks, restored test data, regression results and case-study walkthrough | **Session 8 verification complete for the tested scenarios; separate-account access unverified** |
 
 New learning phases will be documented as their corresponding artefacts are developed and reviewed.
@@ -106,7 +106,7 @@ Maps three proposed website form fields to a JSON request and documents two Post
 
 ### [Artefact 010 — Website to Salesforce Enquiry Integration Design](docs/10-website-to-salesforce-integration-design.md)
 
-Maps the website's name, email and enquiry message to proposed fields on the Sales Enquiry object. Defines the Salesforce and website outcomes for a successful save and a confirmed rejection. The live integration and execution of these acceptance scenarios remain future work.
+Maps the website's name, email and enquiry message to proposed fields on the Sales Enquiry object. Defines the Salesforce and website outcomes for a successful save and a confirmed rejection. Artefact 016 later exercised the success and rejection scenarios through a local form.
 
 [Read the integration design](10-website-to-salesforce-integration-design.html)
 
@@ -139,6 +139,12 @@ Defines the matching decisions and expected Salesforce results for new, confirme
 Verified customer links for Maya Shah and Asha Rao and saved an enquiry with an uncertain customer identity.
 
 [Read the three Salesforce checks](15-customer-link-verification.html)
+
+### [Artefact 016 — Verifying a Quote Request from Form to Salesforce](docs/16-local-form-salesforce-verification.md)
+
+Matched the receipt to ENQ-0011, checked all four saved fields, and verified the CRM outcome of a browser resend and a rejected save.
+
+[Read the local form verification](16-local-form-salesforce-verification.html)
 
 ## Techniques Applied So Far
 
