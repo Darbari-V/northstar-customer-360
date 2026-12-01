@@ -146,6 +146,10 @@ Matched the receipt to ENQ-0011, checked all four saved fields, and verified the
 
 [Read the local form verification](16-local-form-salesforce-verification.html)
 
+### [Artefact 017 — Who Can Open and Assign a Sales Enquiry?](docs/17-sales-enquiry-access.md)
+
+Separate rep and manager logins verified manual access and exposed a gap when assignments changed. [Read the access tests](17-sales-enquiry-access.html).
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
@@ -178,7 +182,7 @@ This case study distinguishes between:
 - **Proposed improvements:** Future-state ideas not yet implemented, separate from the limited Salesforce demonstration.
 - **Completed deliverables:** Documents and diagrams actually prepared and reviewed.
 
-No real stakeholder interviews, production deployments, formal UAT, cross-user authorisation testing or measured business improvements are claimed. Scoped development tests and reviewed screenshots for Artefact 007 are documented separately.
+No real stakeholder interviews, production deployments, formal UAT or measured business improvements are claimed. Scoped development tests and reviewed screenshots for Artefact 007 are documented separately.
 
 ## About the Author
 
