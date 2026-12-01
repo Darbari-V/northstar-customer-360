@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sales needed a manager to assign new enquiries and each representative to see the enquiries allocated to them. I tested both actions with separate non-admin logins in Salesforce Developer Edition.">
+  <meta name="theme-color" content="#138342">
+  <title>Who Can Open and Assign a Sales Enquiry? | Northstar Customer 360</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="reader-skip" href="#main-content">Skip to the project document</a>
+<header class="site-header"><div class="container inner">
+  <a class="brand" href="https://darbari-v.github.io/">Varun Darbari <span>| Business Analyst</span></a>
+  <nav class="top-nav" aria-label="Project navigation"><a href="index.html">Overview</a><a href="01-business-context.html">Business Context</a><a href="02-stakeholder-plan.html">Discovery</a><a href="03-process-gap-analysis.html">Process Analysis</a><a href="04-requirements-catalogue.html">Requirements</a><a href="05-customer-data.html">Data &amp; SQL</a><a href="06-crm-design.html">CRM Design</a><a href="07-salesforce-configuration.html">CRM Build &amp; Tests</a><a href="08-mvp-verification.html">MVP V1 Verification</a><a href="09-website-enquiry-api-mock.html">Website Enquiry API</a><a href="10-website-to-salesforce-integration-design.html">Website to Salesforce Design</a><a href="11-salesforce-enquiry-api-verification.html">Salesforce API Verification</a><a href="12-rejected-enquiry-verification.html">Rejected Enquiry</a><a href="13-customer-enquiry-failure-message.html">Customer Failure Message</a><a href="14-customer-matching.html">Customer Matching</a><a href="https://darbari-v.github.io/#projects">← Portfolio</a></nav>
+</div></header>
+<main id="main-content" class="container paper reader-paper"><a class="back" href="index.html#artefacts">← Project overview and all artefacts</a>
+<p class="eyebrow">Artefact 017 · Salesforce access testing</p><h1>Who Can Open and Assign a Sales Enquiry?</h1><p class="lead">Sales needed a manager to assign new enquiries and each representative to see the enquiries allocated to them. I tested both actions with separate non-admin logins in Salesforce Developer Edition.</p><article><h2>Test setup</h2><p>I used fictional records and three test users. With Public Read/Write internal sharing, Priya could open ENQ-0012 and two unassigned enquiries. After I set the Sales Enquiry default to Private, all three were inaccessible to her, including ENQ-0012. Varun owned that record and Priya was its assigned representative.</p>
+<h2>Representative access</h2><p>A read-only share let Priya open ENQ-0012. ENQ-0011 and ENQ-0001 remained inaccessible. Clearing the Assigned Sales Representative field still left ENQ-0012 readable. Once I removed Priya’s manual share, her access ended.</p>
+<h2>Independent check with Asha</h2><p>Asha could not open ENQ-0012 before assignment or immediately after I assigned it to her. Sharing that record with her as Read Only let her open it. ENQ-0011 remained inaccessible. Priya subsequently tried both record URLs and could open neither.</p>
+<h2>Manager assignment</h2><p>Meera initially saw “Page not found” for ENQ-0011. I gave her the Northstar Sales Manager permission set with object Read and Edit and edit access to Assigned Sales Representative. Varun shared ENQ-0011 with her as Read/Write. Signed in as Meera, I opened the unassigned enquiry, selected Priya, saved and reloaded. Priya remained the assigned representative.</p>
+<h2>Acceptance decision</h2><p>Manual sharing and removal passed for the tested records. Automatic access on assignment and automatic revocation on unassignment failed. Meera’s result establishes that she could assign one explicitly shared enquiry. Manager access to every unassigned enquiry still needs verification.</p>
+<h2>Interview takeaway</h2><p>I compared the same record across separate user logins and changed one thing at a time. That showed why checking the saved representative’s name alone would miss an access defect: the old rep could still read the enquiry after their assignment ended.</p></article><p><a href="https://github.com/Darbari-V/northstar-customer-360/blob/main/docs/17-sales-enquiry-access.md">Read the source document</a></p></main></body></html>
