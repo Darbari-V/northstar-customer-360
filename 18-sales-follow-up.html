@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Follow-up tasks, enquiry history and manager visibility tested in Salesforce Developer Edition.">
+  <meta name="theme-color" content="#138342">
+  <title>Tracking the Next Follow-Up on a Sales Enquiry | Northstar Customer 360</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="reader-skip" href="#main-content">Skip to the project document</a>
+<header class="site-header"><div class="container inner">
+  <a class="brand" href="https://darbari-v.github.io/">Varun Darbari <span>| Business Analyst</span></a>
+  <nav class="top-nav" aria-label="Project navigation"><a href="index.html">Overview</a><a href="01-business-context.html">Business Context</a><a href="02-stakeholder-plan.html">Discovery</a><a href="03-process-gap-analysis.html">Process Analysis</a><a href="04-requirements-catalogue.html">Requirements</a><a href="05-customer-data.html">Data &amp; SQL</a><a href="06-crm-design.html">CRM Design</a><a href="07-salesforce-configuration.html">CRM Build &amp; Tests</a><a href="08-mvp-verification.html">MVP V1 Verification</a><a href="09-website-enquiry-api-mock.html">Website Enquiry API</a><a href="10-website-to-salesforce-integration-design.html">Website to Salesforce Design</a><a href="11-salesforce-enquiry-api-verification.html">Salesforce API Verification</a><a href="12-rejected-enquiry-verification.html">Rejected Enquiry</a><a href="13-customer-enquiry-failure-message.html">Customer Failure Message</a><a href="14-customer-matching.html">Customer Matching</a><a href="https://darbari-v.github.io/#projects">← Portfolio</a></nav>
+</div></header>
+<main id="main-content" class="container paper reader-paper"><a class="back" href="index.html#artefacts">← Project overview and all artefacts</a>
+<p class="eyebrow">Artefact 018 · Sales follow-up tracking</p><h1>Tracking the Next Follow-Up on a Sales Enquiry</h1><p class="lead">Maya Shah asked Northstar for a quote for two desks. Sales needed to see which action Priya had completed, what she still owed Maya and when it was due.</p><article><h2>Follow-up workflow</h2><p>In this fictional case, Maya asked for the quote by email by 9 December 2026. Priya then needed to call on Monday 14 December to hear what Maya thought. I represented each commitment as a separate task linked to ENQ-0011. This lets the rep complete one action while keeping the next one visible.</p>
+<h2>Acceptance criteria</h2><p>An open task due today should appear as due today. If its due date passes while it remains open, it should be overdue. Completing the email task should preserve its history and leave the callback open. The due-today and overdue transitions were worked scenarios. The completion check was executed in Salesforce Developer Edition.</p>
+<h2>Salesforce development check</h2><p>I enabled activities on Sales Enquiry and saved the task “Call Maya about her review of the two-desk quote”. Related To was ENQ-0011, Assigned To was Priya Northstar, Due Date was 14 December 2026 and Status was Not Started. Priya could find and open the callback in Open Tasks.</p>
+<h2>What the manager could find</h2><p>Meera opened the callback through its direct record link and verified the details. After opening it, she could find it in Recently Viewed. The callback was absent from her Open Tasks. A team worklist that lets Meera discover outstanding follow-ups without receiving individual links remains an open reporting need.</p>
+<h2>Completion and enquiry history</h2><p>As the administrator, I marked “Email Maya the two-desk quote” complete. On ENQ-0011 the email task appeared in activity history and the callback remained under Upcoming &amp; Overdue. The enquiry still showed New and Priya remained its assigned representative. This check verified CRM task completion. Actual email delivery was outside the test.</p>
+<h2>Interview takeaway</h2><p>I tested three questions separately. Could the rep find her next action? Could the manager discover it independently? Did finishing one task preserve the next commitment? Reading the record as Meera answered the access question, while checking her worklist exposed a separate discovery gap.</p></article><p><a href="https://github.com/Darbari-V/northstar-customer-360/blob/main/docs/18-sales-follow-up.md">Read the source document</a></p></main></body></html>
