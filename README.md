@@ -150,6 +150,10 @@ Matched the receipt to ENQ-0011, checked all four saved fields, and verified the
 
 Separate rep and manager logins verified manual access and exposed a gap when assignments changed. [Read the access tests](17-sales-enquiry-access.html).
 
+### [Artefact 018 — Tracking the Next Follow-Up on a Sales Enquiry](docs/18-sales-follow-up.md)
+
+Two related tasks show how a representative tracks the next action and what her manager can discover. [Read the follow-up checks](18-sales-follow-up.html).
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
