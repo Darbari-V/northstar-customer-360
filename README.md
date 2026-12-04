@@ -154,6 +154,12 @@ Separate rep and manager logins verified manual access and exposed a gap when as
 
 Two related tasks show how a representative tracks the next action and what her manager can discover. [Read the follow-up checks](18-sales-follow-up.html).
 
+## Artefact 019 · Migrating and Reconciling Legacy Sales Enquiries
+
+One legacy reference covered two separate quotes, and two Contacts matched the same name and email. I prepared three Sales Enquiry rows, imported them into Salesforce Developer Edition and checked the saved records against the worksheet.
+
+[Read Artefact 019](docs/19-enquiry-migration.md) · [Reconciliation results](docs/19-enquiry-reconciliation.csv)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
