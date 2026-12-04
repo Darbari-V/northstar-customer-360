@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Three legacy sales enquiries imported and reconciled in Salesforce Developer Edition.">
+  <meta name="theme-color" content="#138342">
+  <title>Migrating and Reconciling Legacy Sales Enquiries | Northstar Customer 360</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="reader-skip" href="#main-content">Skip to the project document</a>
+<header class="site-header"><div class="container inner">
+  <a class="brand" href="https://darbari-v.github.io/">Varun Darbari <span>| Business Analyst</span></a>
+  <nav class="top-nav" aria-label="Project navigation"><a href="index.html">Overview</a><a href="01-business-context.html">Business Context</a><a href="02-stakeholder-plan.html">Discovery</a><a href="03-process-gap-analysis.html">Process Analysis</a><a href="04-requirements-catalogue.html">Requirements</a><a href="05-customer-data.html">Data &amp; SQL</a><a href="06-crm-design.html">CRM Design</a><a href="07-salesforce-configuration.html">CRM Build &amp; Tests</a><a href="08-mvp-verification.html">MVP V1 Verification</a><a href="09-website-enquiry-api-mock.html">Website Enquiry API</a><a href="10-website-to-salesforce-integration-design.html">Website to Salesforce Design</a><a href="11-salesforce-enquiry-api-verification.html">Salesforce API Verification</a><a href="12-rejected-enquiry-verification.html">Rejected Enquiry</a><a href="13-customer-enquiry-failure-message.html">Customer Failure Message</a><a href="14-customer-matching.html">Customer Matching</a><a href="https://darbari-v.github.io/#projects">← Portfolio</a></nav>
+</div></header>
+<main id="main-content" class="container paper reader-paper"><a class="back" href="index.html#artefacts">← Project overview and all artefacts</a>
+<p class="eyebrow">Artefact 019 · Data migration</p><h1>Migrating and Reconciling Legacy Sales Enquiries</h1><p class="lead">One legacy reference covered two separate quotes, and two Contacts matched the same name and email. I prepared three Sales Enquiry rows, imported them into Salesforce Developer Edition and checked the saved records against the worksheet.</p><article><h2>Preparing the batch</h2><p>I kept the original enquiry reference and gave each prepared row a worksheet reference. The four-chair request used a documented assumption of New and unassigned. Sales confirmed that the two-desk and ten-desk requests needed separate quotes. Priya had called about the ten desks, and Meera confirmed Asha would follow up. That supported a Contacted status and an assignment to Asha.</p>
+<h2>Importing the enquiries</h2><p>I used Add new records for Sales Enquiries. I mapped the enquirer name, email, description, status and assigned representative. For the ten-desk row I used Asha’s Salesforce User ID to set the representative lookup. All three rows carried Maya Shah and maya@example.com. I left the Customer lookup blank pending a reliable match.</p>
+<h2>Checking the saved records</h2><p>The completed insert job processed three records with zero failures and zero retries. The result file returned three distinct IDs with Success and Created both true. I queried those IDs in Postman and checked the representative in Salesforce. The two desk quantities survived as separate enquiries with different statuses. The Customer lookup was blank on all three.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Worksheet row</th><th scope="col">Salesforce enquiry</th><th scope="col">Request</th><th scope="col">Status</th><th scope="col">Representative</th></tr></thead><tbody><tr><td>LEG-019-01</td><td>ENQ-0013</td><td>Four visitor chairs</td><td>New</td><td>Unassigned</td></tr><tr><td>LEG-019-02-A</td><td>ENQ-0014</td><td>Two desks</td><td>New</td><td>Unassigned</td></tr><tr><td>LEG-019-02-B</td><td>ENQ-0015</td><td>Ten desks</td><td>Contacted</td><td>Asha Northstar</td></tr></tbody></table></div>
+<h2>Handling exceptions</h2><p>Sales still needs to resolve the Contact match before linking the enquiries. If a future insert partly succeeds, reconcile the successful IDs first, correct the rejected row and retry only that row. This batch succeeded on the first import, so the retry procedure was a worked scenario.</p></article><p><a href="docs/19-enquiry-reconciliation.csv">Download the reconciliation results (CSV)</a></p><p><a href="https://github.com/Darbari-V/northstar-customer-360/blob/main/docs/19-enquiry-migration.md">Read the source document</a></p></main></body></html>
