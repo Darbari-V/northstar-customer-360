@@ -25,3 +25,5 @@ Manual sharing and removal passed for the tested records. Automatic access on as
 ## Interview takeaway
 
 I compared the same record across separate user logins and changed one thing at a time. That showed why checking the saved representative’s name alone would miss an access defect: the old rep could still read the enquiry after their assignment ended.
+
+[Artefact 020 follows this finding through a later test in which Meera assigned an intake-owned enquiry to Asha and both users could open it afterwards.](20-customer-match-exceptions.md)
