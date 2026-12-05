@@ -166,6 +166,12 @@ Two desk quotes arrived under the same name and email. In this Salesforce Develo
 
 [Read Artefact 020](docs/20-customer-match-exceptions.md) · [Customer-match exception register](docs/20-exception-register.csv)
 
+## Artefact 021 · Active Enquiries by Sales Representative
+
+Six of Northstar’s thirteen active enquiries had no assigned sales representative. One of those six was already marked In Progress. I built a Salesforce report that let Meera, the sales manager, go from a team workload count to the enquiry she needed to review.
+
+[Read Artefact 021](docs/21-active-enquiry-report.md)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
