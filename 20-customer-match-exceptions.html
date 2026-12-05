@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Two desk quotes arrived under the same name and email. In this Salesforce Developer Edition exercise, Sales kept each quote open, assigned a representative to follow up and tested how the manager could hand over an enquiry.">
+  <meta name="theme-color" content="#138342">
+  <title>Customer-Match Exceptions and Enquiry Ownership | Northstar Customer 360</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="reader-skip" href="#main-content">Skip to the project document</a>
+<header class="site-header"><div class="container inner">
+  <a class="brand" href="https://darbari-v.github.io/">Varun Darbari <span>| Business Analyst</span></a>
+  <nav class="top-nav" aria-label="Project navigation"><a href="index.html">Overview</a><a href="01-business-context.html">Business Context</a><a href="02-stakeholder-plan.html">Discovery</a><a href="03-process-gap-analysis.html">Process Analysis</a><a href="04-requirements-catalogue.html">Requirements</a><a href="05-customer-data.html">Data &amp; SQL</a><a href="06-crm-design.html">CRM Design</a><a href="07-salesforce-configuration.html">CRM Build &amp; Tests</a><a href="08-mvp-verification.html">MVP V1 Verification</a><a href="09-website-enquiry-api-mock.html">Website Enquiry API</a><a href="10-website-to-salesforce-integration-design.html">Website to Salesforce Design</a><a href="11-salesforce-enquiry-api-verification.html">Salesforce API Verification</a><a href="12-rejected-enquiry-verification.html">Rejected Enquiry</a><a href="13-customer-enquiry-failure-message.html">Customer Failure Message</a><a href="14-customer-matching.html">Customer Matching</a><a href="https://darbari-v.github.io/#projects">← Portfolio</a></nav>
+</div></header>
+<main id="main-content" class="container paper reader-paper"><a class="back" href="index.html#artefacts">← Project overview and all artefacts</a>
+<p class="eyebrow">Artefact 020 · Customer data</p><h1>Customer-Match Exceptions and Enquiry Ownership</h1><p class="lead">Two desk quotes arrived under the same name and email. In this Salesforce Developer Edition exercise, Sales kept each quote open, assigned a representative to follow up and tested how the manager could hand over an enquiry.</p><article><h2>Two quotes awaiting a customer match</h2><p>ENQ-0014 covered two desks. Its enquiry status was New and Priya owned the follow-up task, “Confirm the customer for Maya’s two-desk quote.” ENQ-0015 covered ten desks. Its enquiry status was Contacted and Asha owned the follow-up. Both Customer lookups were blank. Reaching a customer about a quote and confirming which Contact to link are separate decisions.</p>
+<h2>What would close each exception?</h2><p>Each rep needs a reference or other detail tied to her quote that distinguishes the candidate Contacts. If a call goes unanswered, record the attempt and schedule the next contact. Meera reviews the evidence. Once there is a unique match, save the Contact on that enquiry, reopen the record, verify the Contact ID and record the date and source in the register. Both exceptions were open at closeout.</p>
+<h2>Why assignment needed an ownership change</h2><p>Asha initially received “Page not found” on an enquiry that named her as the representative. The lookup identified the person responsible, while the record owner was Varun. Manual sharing restored access to the individual record. For routine intake, an owner-based sharing rule gave the manager access to intake-owned enquiries. A before-save flow set the owner to the selected representative when a rep was assigned.</p>
+<h2>What the live test proved</h2><p>Meera opened ENQ-0013, the unassigned four-chair enquiry, and assigned it to Asha. Asha became its owner and opened it without a new manual share. Meera retained access after the handover. The live test covered initial assignment. Rep-to-rep reassignment and the former rep’s access after a transfer were outside its scope.</p></article><p><a href="docs/20-exception-register.csv">Download the exception register (CSV)</a></p><p><a href="https://github.com/Darbari-V/northstar-customer-360/blob/main/docs/20-customer-match-exceptions.md">Read the source document</a></p></main></body></html>
