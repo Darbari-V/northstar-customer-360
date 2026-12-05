@@ -1,21 +1,44 @@
 # Artefact 020 · Customer-Match Exceptions and Enquiry Ownership
 
-Two desk quotes arrived under the same name and email. In this Salesforce Developer Edition exercise, Sales kept each quote open, assigned a representative to follow up and tested how the manager could hand over an enquiry.
+Two quotes arrived under Maya Shah’s name and email. Sales needed to follow up on each quote while it established which customer record belonged to it. In our Salesforce Developer Edition exercise, that raised a second question. How could a representative follow up if she could see her name on the assignment only when the administrator opened the record for her?
 
-## Two quotes awaiting a customer match
+## Why one legacy reference became two enquiries
 
-ENQ-0014 covered two desks. Its enquiry status was New and Priya owned the follow-up task, “Confirm the customer for Maya’s two-desk quote.” ENQ-0015 covered ten desks. Its enquiry status was Contacted and Asha owned the follow-up. Both Customer lookups were blank. Reaching a customer about a quote and confirming which Contact to link are separate decisions.
+The migration worksheet carried one original reference for two requests. Maya wanted a separate quote for two desks and another for ten desks. Combining them would have given Sales one status and one representative for two conversations at different stages. I kept a separate enquiry number for each quote so the team could make and verify decisions independently.
 
-## What would close each exception?
+| Enquiry | Sales position at closeout | Customer-match decision |
+| --- | --- | --- |
+| ENQ-0014 · Two desks | New. Priya owned the task “Confirm the customer for Maya’s two-desk quote.” | Customer blank. Priya needed to obtain evidence tied to the two-desk request. |
+| ENQ-0015 · Ten desks | Contacted. Priya had called about this quote and Meera confirmed Asha would handle the follow-up. | Customer blank. Asha needed to establish which Contact belonged to the ten-desk request. |
 
-Each rep needs a reference or other detail tied to her quote that distinguishes the candidate Contacts. If a call goes unanswered, record the attempt and schedule the next contact. Meera reviews the evidence. Once there is a unique match, save the Contact on that enquiry, reopen the record, verify the Contact ID and record the date and source in the register. Both exceptions were open at closeout.
+“Contacted” answered a narrow question about the ten-desk quote: had Sales spoken to the customer? The Customer field answered a different question: which Salesforce Contact should carry this enquiry in its history? Two candidate Contacts matched the name and email. Selecting either one on those details alone could put a quote in the wrong customer history.
 
-## Why assignment needed an ownership change
+## What evidence would let Sales close a match?
 
-Asha initially received “Page not found” on an enquiry that named her as the representative. The lookup identified the person responsible, while the record owner was Varun. Manual sharing restored access to the individual record. For routine intake, an owner-based sharing rule gave the manager access to intake-owned enquiries. A before-save flow set the owner to the selected representative when a rep was assigned.
+I worked through the follow-up with the rep responsible for each quote. If Priya called and received no answer, she would record the date and outcome and schedule a callback. That would give Meera a next action to review while preserving the enquiry’s New status. A company name could help narrow the search. If both candidates shared it, Sales would still need a distinguishing detail, such as a customer reference that could be checked against the original request.
 
-## What the live test proved
+For closure, Meera would review the evidence for that specific quote. The rep could then select the uniquely identified Contact, save the enquiry, reopen it and verify the Contact ID. The register would capture the evidence source, verification date and ID. Both exceptions remained open at closeout. The exercise established how Sales would resolve them.
 
-Meera opened ENQ-0013, the unassigned four-chair enquiry, and assigned it to Asha. Asha became its owner and opened it without a new manual share. Meera retained access after the handover. The live test covered initial assignment. Rep-to-rep reassignment and the former rep’s access after a transfer were outside its scope.
+## Why Asha saw “Page not found”
+
+ENQ-0015 named Asha as Assigned Sales Representative, but Varun still owned the record. Asha received “Page not found” when she opened it through her own login. Sharing that enquiry with her let her open it and check the fields. This echoed an earlier finding: Priya had retained access to an enquiry after her assignment was cleared, until the manual share was removed. Across the two checks, changing the representative and changing who could open the record were independent actions.
+
+[Read the original representative-access tests in Artefact 017](17-sales-enquiry-access.md)
+
+## Designing the manager’s handover
+
+A manual share solved Asha’s immediate problem. Using one for every routine handover would leave the manager or administrator with a second action to remember after choosing a rep. I treated intake access and the handover as two requirements. Meera needed access while an enquiry was waiting for assignment. The selected rep needed access as soon as Meera saved the assignment.
+
+For intake, an owner-based sharing rule gave the Sales Manager role read/write access to enquiries owned by the intake group’s users. For the handover, a before-save flow copied the selected representative’s user ID into the enquiry’s Owner field. The sales reps sat below Meera in the role hierarchy. I checked the result from both users’ accounts because an administrator could already open the record at either stage.
+
+## Acceptance evidence from the four-chair enquiry
+
+| Expected behaviour | What I checked | Observed result |
+| --- | --- | --- |
+| Meera can pick up an unassigned enquiry. | Opened ENQ-0013, the four-chair enquiry, as Meera. | Meera could open it and select Asha. |
+| Saving the assignment gives Asha ownership and access. | Saved as Meera, then opened ENQ-0013 as Asha and checked both fields. | Owner and Assigned Sales Representative both showed Asha. She could open the enquiry without a new manual share. |
+| The manager can still supervise the enquiry after handover. | Checked ENQ-0013 again as Meera. | Meera retained access. |
+
+This test established the initial handover on ENQ-0013. Transferring an already assigned enquiry to another rep, and checking the former rep’s access afterwards, fell outside this test. The customer links on the two desk enquiries remained separate follow-up decisions.
 
 [Download the exception register](20-exception-register.csv)
