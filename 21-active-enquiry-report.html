@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Six of Northstar’s thirteen active enquiries had no assigned sales representative. One of those six was already marked In Progress. I built a Salesforce report that let Meera, the sales manager, go from a team workload count to the enquiry she needed to review.">
+  <meta name="theme-color" content="#138342">
+  <title>Active Enquiries by Sales Representative | Northstar Customer 360</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="reader-skip" href="#main-content">Skip to the project document</a>
+<header class="site-header"><div class="container inner">
+  <a class="brand" href="https://darbari-v.github.io/">Varun Darbari <span>| Business Analyst</span></a>
+  <nav class="top-nav" aria-label="Project navigation"><a href="index.html">Overview</a><a href="01-business-context.html">Business Context</a><a href="02-stakeholder-plan.html">Discovery</a><a href="03-process-gap-analysis.html">Process Analysis</a><a href="04-requirements-catalogue.html">Requirements</a><a href="05-customer-data.html">Data &amp; SQL</a><a href="06-crm-design.html">CRM Design</a><a href="07-salesforce-configuration.html">CRM Build &amp; Tests</a><a href="08-mvp-verification.html">MVP V1 Verification</a><a href="09-website-enquiry-api-mock.html">Website Enquiry API</a><a href="10-website-to-salesforce-integration-design.html">Website to Salesforce Design</a><a href="11-salesforce-enquiry-api-verification.html">Salesforce API Verification</a><a href="12-rejected-enquiry-verification.html">Rejected Enquiry</a><a href="13-customer-enquiry-failure-message.html">Customer Failure Message</a><a href="14-customer-matching.html">Customer Matching</a><a href="https://darbari-v.github.io/#projects">← Portfolio</a></nav>
+</div></header>
+<main id="main-content" class="container paper reader-paper"><a class="back" href="index.html#artefacts">← Project overview and all artefacts</a>
+<p class="eyebrow">Artefact 021 · Management reporting</p><h1>Active Enquiries by Sales Representative</h1><p class="lead">Six of Northstar’s thirteen active enquiries had no assigned sales representative. One of those six was already marked In Progress. I built a Salesforce report that let Meera, the sales manager, go from a team workload count to the enquiry she needed to review.</p><article><h2>What should count as active work?</h2>
+<p>Meera’s morning question was how much work each rep had and which enquiries still needed an assignment. I used one Sales Enquiry record as the unit of work. An enquiry could generate several calls, emails or tasks and still contribute exactly one to the report. Conversely, a customer asking for two separate quotes could have two active enquiries.</p>
+<p>I included New, Contacted and In Progress and excluded Closed. ENQ-0015 illustrates the decision. Asha still needed to follow up on the ten-desk quote after Sales contacted Maya. Removing Contacted enquiries would understate Asha’s workload. Applying a recent creation-date window would also risk hiding older open work.</p>
+<h2>Which field identifies the person responsible?</h2>
+<p>I grouped the rows by Assigned Sales Representative. An intake record can have Varun as its Salesforce owner while its representative field is blank. Counting by Owner would put that enquiry under Varun and hide a decision Meera still needed to make. Keeping the blank group visible gave her a count of outstanding assignments. Salesforce displayed that group as a dash.</p>
+<p>I grouped the columns by Enquiry Status and used Record Count in each cell. This let Meera distinguish new requests waiting for allocation from enquiries already marked In Progress that still had no named rep. The enquiry number in the detail rows gave her a way to inspect either group.</p>
+<h2>What the report builder showed</h2>
+<p>The following breakdown comes from the builder preview in the fictional Salesforce development org. The row totals and column totals both add up to 13. I then checked the grand total and the unassigned count in the saved report under two separate logins.</p>
+<div style="overflow-x:auto"><table><thead><tr><th scope="col">Assigned sales representative</th><th scope="col">New</th><th scope="col">Contacted</th><th scope="col">In Progress</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Unassigned (–)</th><td>5</td><td>0</td><td>1</td><td>6</td></tr><tr><th scope="row">Asha Northstar</th><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><th scope="row">Priya Northstar</th><td>2</td><td>0</td><td>0</td><td>2</td></tr><tr><th scope="row">Varun Darbari</th><td>1</td><td>1</td><td>0</td><td>2</td></tr><tr><th scope="row">Total</th><td>10</td><td>2</td><td>1</td><td>13</td></tr></tbody></table></div>
+<h2>Could the sales manager use the saved report?</h2>
+<p>I saved and ran the report as Varun. The full report showed 13 active enquiries, including 6 unassigned. When Meera opened the same report link, Salesforce said the data was unavailable. At that point I had verified the figures only as the administrator. The manager still had no usable morning report.</p>
+<p>I traced the issue to the report’s location in Private Reports. I moved the saved report to the Northstar Sales Management folder and shared the folder with Meera as a viewer. From her own login, Meera opened the report and confirmed the same figures: 13 active and 6 unassigned. Subtracting the 6 awaiting assignment left 7 assigned enquiries. This verified access to this report and agreement on those two counts for the records present during the test.</p>
+<h2>From a count to a management decision</h2>
+<p>Meera selected the cell where the unassigned row met In Progress. Its count was one. The detail showed ENQ-0004. That gave her a precise question for Sales: who is handling this enquiry, and should the assignment or the status be corrected? The report identified the record for review. Establishing who had actually worked on it would require follow-up with the team.</p></article><p><a href="https://github.com/Darbari-V/northstar-customer-360/blob/main/docs/21-active-enquiry-report.md">Read the source document</a></p></main></body></html>
