@@ -172,6 +172,12 @@ Six of Northstar’s thirteen active enquiries had no assigned sales representat
 
 [Read Artefact 021](docs/21-active-enquiry-report.md)
 
+## Artefact 022 · User Acceptance Test for the Website Enquiry Handover
+
+Could a sales representative use the assigned Salesforce enquiry to quote for exactly what the customer requested? In Northstar’s development org, I followed one request for three blue visitor chairs from the local website form through manager assignment to the representative’s own view.
+
+[Read Artefact 022](docs/22-enquiry-handover-uat.md)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
