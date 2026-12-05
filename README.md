@@ -160,6 +160,12 @@ One legacy reference covered two separate quotes, and two Contacts matched the s
 
 [Read Artefact 019](docs/19-enquiry-migration.md) · [Reconciliation results](docs/19-enquiry-reconciliation.csv)
 
+## Artefact 020 · Customer-Match Exceptions and Enquiry Ownership
+
+Two desk quotes arrived under the same name and email. In this Salesforce Developer Edition exercise, Sales kept each quote open, assigned a representative to follow up and tested how the manager could hand over an enquiry.
+
+[Read Artefact 020](docs/20-customer-match-exceptions.md) · [Customer-match exception register](docs/20-exception-register.csv)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
