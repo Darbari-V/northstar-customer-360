@@ -178,6 +178,12 @@ Could a sales representative use the assigned Salesforce enquiry to quote for ex
 
 [Read Artefact 022](docs/22-enquiry-handover-uat.md)
 
+## Artefact 023 · Change Impact Assessment for Mandatory Customer Matching
+
+Northstar’s sales manager wanted reliable customer histories. She proposed requiring a Customer on every new enquiry. I assessed how that rule would affect intake and follow-up, then verified a different way for the manager to find enquiries awaiting a match.
+
+[Read Artefact 023](docs/23-customer-match-impact.md)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
