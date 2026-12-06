@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Two Salesforce records answer two questions a sales manager can act on. Can Priya see exactly what Maya asked for? Which active enquiry still needs someone to follow up?">
+  <meta name="theme-color" content="#138342">
+  <title>Five-Minute Salesforce Demo for Sales Follow-Up | Northstar Customer 360</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/navigation.js" defer></script>
+</head>
+<body>
+<a class="reader-skip" href="#main-content">Skip to the project document</a>
+<header class="site-header"><div class="container inner">
+  <a class="brand" href="https://darbari-v.github.io/">Varun Darbari <span>| Business Analyst</span></a>
+  <nav class="top-nav" aria-label="Project navigation"><a href="index.html">Overview</a><a href="01-business-context.html">Business Context</a><a href="02-stakeholder-plan.html">Discovery</a><a href="03-process-gap-analysis.html">Process Analysis</a><a href="04-requirements-catalogue.html">Requirements</a><a href="05-customer-data.html">Data &amp; SQL</a><a href="06-crm-design.html">CRM Design</a><a href="07-salesforce-configuration.html">CRM Build &amp; Tests</a><a href="08-mvp-verification.html">MVP V1 Verification</a><a href="09-website-enquiry-api-mock.html">Website Enquiry API</a><a href="10-website-to-salesforce-integration-design.html">Website to Salesforce Design</a><a href="11-salesforce-enquiry-api-verification.html">Salesforce API Verification</a><a href="12-rejected-enquiry-verification.html">Rejected Enquiry</a><a href="13-customer-enquiry-failure-message.html">Customer Failure Message</a><a href="14-customer-matching.html">Customer Matching</a><a href="https://darbari-v.github.io/#projects">← Portfolio</a></nav>
+</div></header>
+<main id="main-content" class="container paper reader-paper"><a class="back" href="index.html#artefacts">← Project overview and all artefacts</a>
+<p class="eyebrow">Artefact 025 · Live CRM demonstration</p><h1>Five-Minute Salesforce Demo for Sales Follow-Up</h1><p class="lead">Two Salesforce records answer two questions a sales manager can act on. Can Priya see exactly what Maya asked for? Which active enquiry still needs someone to follow up?</p><article><h2>Open with the business problem</h2>
+<p>Northstar’s enquiries arrived through several channels. When the team missed a request, a customer could be left waiting for a reply. Start the demonstration with that customer’s experience, then open the enquiry so the audience can see what the representative has to work with.</p>
+<h2>0:30–2:30 · Show the request in Priya’s window</h2>
+<p>Open ENQ-0016 in Priya Northstar’s session and select Details. Read Maya Shah’s Enquiry Description aloud: “Please quote for three blue visitor chairs.” Point to Priya in Assigned Sales Representative. A useful check is whether the rep can recover the quantity, colour and product from this screen alone.</p>
+<p>During the earlier acceptance test, the website receipt identified this specific Salesforce record. Meera assigned it to Priya, who opened it from her own login. Matching the description there to the original submission verified both access and the content of the handover.</p>
+<h2>2:30–4:30 · Find the enquiry Meera should review</h2>
+<p>In Meera’s window, open Active Enquiries by Sales Representative. Read the current grand total and the row with a dash for the assigned rep. The development report used for the walkthrough showed 14 active enquiries, six unassigned. Five of those six were New. One was In Progress.</p>
+<p>Select the count at the intersection of the blank rep row and In Progress. The detail row identifies ENQ-0004. Its status suggests work has begun, yet the team has no named rep to ask about the next update. Meera can check the activity history and identify who should take responsibility before anyone promises a callback.</p>
+<h2>4:30–5:00 · Close with the decision</h2>
+<p>“Priya can see Maya’s exact request on ENQ-0016. On ENQ-0004, Meera can see where she needs to assign responsibility for the next contact.” Keep the two enquiry numbers visible or name them aloud so the audience can follow the switch.</p>
+<h2>Rehearsal and evidence</h2>
+<p>I rehearsed the walkthrough in about five minutes using existing development records. The time ranges above are speaking cues. The evidence covers capture, assignment, rep access and the manager’s ability to identify an unassigned enquiry. Establishing that Maya received a quote would require a separate record of that communication.</p></article><p><a href="https://github.com/Darbari-V/northstar-customer-360/blob/main/docs/25-sales-follow-up-demo.md">Read the source document</a></p></main></body></html>
