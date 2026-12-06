@@ -190,6 +190,12 @@ A customer phones Support with a website confirmation and asks why nobody has ca
 
 [Read Artefact 024](docs/24-operational-handover.md)
 
+## Artefact 025 · Five-Minute Salesforce Demo for Sales Follow-Up
+
+Two Salesforce records answer two questions a sales manager can act on. Can Priya see exactly what Maya asked for? Which active enquiry still needs someone to follow up?
+
+[Read Artefact 025](docs/25-sales-follow-up-demo.md)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
