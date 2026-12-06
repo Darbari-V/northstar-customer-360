@@ -184,6 +184,12 @@ Northstar’s sales manager wanted reliable customer histories. She proposed req
 
 [Read Artefact 023](docs/23-customer-match-impact.md)
 
+## Artefact 024 · Operational Handover for a Missed Sales Callback
+
+A customer phones Support with a website confirmation and asks why nobody has called about her quote. This guide gives Support, Sales and the Salesforce administrator a way to identify the enquiry, find the person responsible and keep the customer’s next update visible.
+
+[Read Artefact 024](docs/24-operational-handover.md)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
