@@ -299,11 +299,6 @@ def render_page(page, index):
     document = parse(str(original))
     rewrite_links(document, page['source'])
     add_reader_guides(document, page)
-    project_nav = '<a href="index.html">Overview</a>'
-    for item in PAGES:
-        current = ' aria-current="page"' if item is page else ''
-        project_nav += f'<a href="{esc(item["output"])}"{current}>{esc(item["short"])}</a>'
-    project_nav += '<a href="https://darbari-v.github.io/#projects">← Portfolio</a>'
     journey = ''.join(f'<a href="{esc(item["output"])}"' + (' aria-current="step"' if item is page else '') + f'><span class="reader-step-number">{i + 1:02d}</span><span>{esc(item["step"])}</span></a>' for i, item in enumerate(PAGES))
     adjacent = ''
     if index:
@@ -325,7 +320,7 @@ def render_page(page, index):
         description=esc(page['lead']), browser_title=esc(page['short']), title=esc(title),
         step_number=index + 1, step_count=len(PAGES), status=esc(page['status']),
         lead=esc(page['lead']), story=esc(page['story']), connection=esc(page['connection']),
-        project_navigation=project_nav, journey_navigation=journey,
+        journey_navigation=journey,
         glossary=''.join(f'<dt>{esc(term)}</dt><dd>{esc(definition)}</dd>' for term, definition in GUIDES['glossary']),
         contents=contents, source=esc(page['source']), source_hash=hashlib.sha256(source_bytes).hexdigest(),
         document=str(document), reproducible_sql=sql, next_title=esc(next_title),
