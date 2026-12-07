@@ -48,11 +48,11 @@ These objectives are provisional and have not been formally approved by real sta
 | 1. Business Discovery & Process Analysis | Business problem, stakeholder investigation plan, As-Is/To-Be and gap analysis | Initial working drafts prepared |
 | 2. Requirements Engineering | Bounded candidate requirements catalogue, business rules, user stories, acceptance criteria, traceability, simulated change analysis and validation-question dispositions | **Completed for Session 4 case-study scope** |
 | 3. Customer Data & SQL | Logical data model, data dictionary, synthetic SQL investigations, data quality analysis, reconciliation and proposed validation controls | **Completed for Session 5 case-study scope** |
-| 4. CRM Data & Solution Design | Proposed CRM objects, fields, relationships, validation and MVP design | **Session 6 proposed design prepared; implementation decisions pending** |
+| 4. CRM Data & Solution Design | Proposed CRM objects, fields, relationships, validation and MVP design | **Session 6 proposed design prepared; scoped design implemented in later sessions** |
 | 5. CRM Build & Integration | Scoped Salesforce Sales Enquiry MVP, validation rule and three list views. Two intake mock cases and two direct Salesforce API outcomes | **Sessions 7 and 9–13 documented. Local form connection verified in Session 16. Public deployment pending** |
-| 6. Testing & Analytics | Salesforce development checks, restored test data, regression results and case-study walkthrough | **Session 8 verification complete for the tested scenarios; separate-account access unverified** |
+| 6. Testing & Analytics | Salesforce development checks, restored test data, regression results and case-study walkthrough | **Development checks include separate-account access, the manager report and the receipt-to-rep handover** |
 
-New learning phases will be documented as their corresponding artefacts are developed and reviewed.
+[Read the final evidence review](docs/26-case-study-closeout.md).
 
 ## Business Analysis Deliverables
 
@@ -196,6 +196,12 @@ Two Salesforce records answer two questions a sales manager can act on. Can Priy
 
 [Read Artefact 025](docs/25-sales-follow-up-demo.md)
 
+## Artefact 026 · Case Study Closeout: What Northstar Verified
+
+Northstar’s sales team could miss a request when it arrived in one channel and the next person worked in another. This independent case study followed one request from the website into a rep’s hands, then tested how a manager could find work still waiting for an owner.
+
+[Read Artefact 026](docs/26-case-study-closeout.md)
+
 ## Techniques Applied So Far
 
 - Business Problem Analysis
@@ -239,4 +245,4 @@ IT Business Analyst | CRM & Customer Data Systems | SaaS Implementation
 
 ---
 
-*This repository will evolve as the Customer 360 project progresses through further CRM integration, access testing, formal UAT, data analysis and reporting.*
+*Portfolio case study completed in Session 26.*
